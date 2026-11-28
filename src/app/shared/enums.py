@@ -12,3 +12,9 @@ class PaymentStatusEnum(str, Enum):
     PROCESSING = "PROCESSING"
     COMPLETED = "COMPLETED"
     FAILED = "FAILED"
+
+
+class WalletStatusEnum(str, Enum):
+    ACTIVE = "ACTIVE"
+    BLOCKED = "BLOCKED"
+    FROZEN = "FROZEN"

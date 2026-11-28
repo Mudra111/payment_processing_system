@@ -2,7 +2,7 @@ from src.app.infrastructure.database.base import Base
 from sqlalchemy import Integer, Numeric, ForeignKey, Enum as SQLAlchemyEnum
 from sqlalchemy.orm import Mapped, mapped_column
 from decimal import Decimal
-from src.app.shared.enums import CurrencyEnum
+from src.app.shared.enums import CurrencyEnum, WalletStatusEnum
 
 
 class WalletModel(Base):
@@ -20,4 +20,10 @@ class WalletModel(Base):
 
     currency: Mapped[CurrencyEnum] = mapped_column(
         SQLAlchemyEnum(CurrencyEnum), nullable=False, default=CurrencyEnum.INR
+    )
+
+    status: Mapped[WalletStatusEnum] = mapped_column(
+        SQLAlchemyEnum(WalletStatusEnum),
+        nullable=False,
+        default=WalletStatusEnum.ACTIVE,
     )

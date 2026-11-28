@@ -105,3 +105,26 @@ def validate_payment_status(paymnet_id: int, db: Session):
         # )
 
     return True
+
+
+def validate_wallets(sender_wallet_id: int, receiver_wallet_id: int, db: Session):
+    sender_wallet = db.query(WalletModel).filter(WalletModel.id == sender_wallet_id)
+
+    if not sender_wallet:
+        return AppException(
+            status_code=status.HTTP_404_NOT_FOUND, message="Sender Wallet not exists"
+        )
+
+    if not sender_wallet.status == "ACTIVE":
+        return AppException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            message="Sender's wallet is not available",
+        )
+
+    # receiver_wallet = db.query(WalletModel).filter(WalletModel.id == receiver_wallet_id)
+
+    if sender_wallet_id == receiver_wallet_id:
+        return AppException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            message="Sender and Receiver are same",
+        )
