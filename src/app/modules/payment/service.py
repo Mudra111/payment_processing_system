@@ -121,7 +121,18 @@ def validate_wallets(sender_wallet_id: int, receiver_wallet_id: int, db: Session
             message="Sender's wallet is not available",
         )
 
-    # receiver_wallet = db.query(WalletModel).filter(WalletModel.id == receiver_wallet_id)
+    receiver_wallet = db.query(WalletModel).filter(WalletModel.id == receiver_wallet_id)
+
+    if not receiver_wallet:
+        return AppException(
+            status_code=status.HTTP_404_NOT_FOUND, message="Sender Wallet not exists"
+        )
+
+    if not receiver_wallet.status == "ACTIVE":
+        return AppException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            message="Receiver's wallet is not available",
+        )
 
     if sender_wallet_id == receiver_wallet_id:
         return AppException(
