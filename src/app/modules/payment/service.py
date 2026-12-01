@@ -139,3 +139,5 @@ def validate_wallets(sender_wallet_id: int, receiver_wallet_id: int, db: Session
             status_code=status.HTTP_400_BAD_REQUEST,
             message="Sender and Receiver are same",
         )
+
+    return True
