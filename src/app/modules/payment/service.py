@@ -108,6 +108,7 @@ def validate_payment_status(paymnet_id: int, db: Session):
 
 
 def validate_wallets(sender_wallet_id: int, receiver_wallet_id: int, db: Session):
+    # check for sender wallet
     sender_wallet = db.query(WalletModel).filter(WalletModel.id == sender_wallet_id)
 
     if not sender_wallet:
@@ -121,6 +122,7 @@ def validate_wallets(sender_wallet_id: int, receiver_wallet_id: int, db: Session
             message="Sender's wallet is not available",
         )
 
+    # check for receiver wallet
     receiver_wallet = db.query(WalletModel).filter(WalletModel.id == receiver_wallet_id)
 
     if not receiver_wallet:
